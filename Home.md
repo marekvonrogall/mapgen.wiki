@@ -40,15 +40,23 @@ mapgen lets you design highly customized bingo challenges for any scenario.
   * [3.2 Optional HTTPS Setup](Installation#32-Optional-HTTPS-Setup)
   * [3.3 Accessing the API](Installation#33-Accessing-the-API)
 
-* **[4. Creating a bingo board](EndpointDocumentation#4-Creating-a-Bingo-Board)**
-  * [4.1 `Create`-Endpoint](EndpointDocumentation#41-Create-Endpoint)
-  * [4.2 Description](EndpointDocumentation#42-Description)
-  * [4.3 Headers](EndpointDocumentation#43-Headers)
-  * [4.4 Request Body Parameters](EndpointDocumentation#44-Request-Body-Parameters)
-  * [4.5 Example Request](EndpointDocumentation#45-Example-Request)
-  * [4.6 Response Body Parameters](EndpointDocumentation#46-Response-Body-Parameters)
-  * [4.7 Example Response](EndpointDocumentation#47-Example-Response)
-  * [4.8 Error Responses](EndpointDocumentation#48-Error-Responses)
-* **[5. Updating a bingo board](EndpointDocumentation#5-Updating-a-Bingo-Board)**
+* **[4. Creating a bingo board](Create-Endpoint-Documentation#4-Creating-a-Bingo-Board)**
+  * [4.1 `Create`-Endpoint](Create-Endpoint-Documentation#41-Create-Endpoint)
+  * [4.2 Description](Create-Endpoint-Documentation#42-Description)
+  * [4.3 Headers](Create-Endpoint-Documentation#43-Headers)
+  * [4.4 Request Body Parameters](Create-Endpoint-Documentation#44-Request-Body-Parameters)
+  * [4.5 Example Request](Create-Endpoint-Documentation#45-Example-Request)
+  * [4.6 Response Body Parameters](Create-Endpoint-Documentation#46-Response-Body-Parameters)
+  * [4.7 Example Response](Create-Endpoint-Documentation#47-Example-Response)
+  * [4.8 Error Responses](Create-Endpoint-Documentation#48-Error-Responses)
+* **[5. Updating a bingo board](Update-Endpoint-Documentation#5-Updating-a-Bingo-Board)**
+  * [5.1 `Create`-Endpoint](Update-Endpoint-Documentation#51-Update-Endpoint)
+  * [5.2 Description](Update-Endpoint-Documentation#52-Description)
+  * [5.3 Headers](Update-Endpoint-Documentation#53-Headers)
+  * [5.4 Request Body Parameters](Update-Endpoint-Documentation#54-Request-Body-Parameters)
+  * [5.5 Example Request](Update-Endpoint-Documentation#55-Example-Request)
+  * [5.6 Response Body Parameters](Update-Endpoint-Documentation#56-Response-Body-Parameters)
+  * [5.7 Example Response](Update-Endpoint-Documentation#57-Example-Response)
+  * [5.8 Error Responses](Update-Endpoint-Documentation#58-Error-Responses)
 
 * **[6. Live Demonstration](https://vrmarek.me/#mapgen-demo)**

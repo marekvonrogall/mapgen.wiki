@@ -171,8 +171,8 @@ Content-Type: application/json
 | `whitelisted_categories` | array[string] | List of categories to include (whitelist)            |
 | `blacklisted_items`      | array[string] | List of items to exclude (blacklist)                 |
 | `blacklisted_groups`     | array[string] | List of groups to exclude (blacklist)                |
-| `blacklisted_materials`  | array[string] | List of materials to exclude                         |
-| `blacklisted_categories` | array[string] | List of categories to exclude                        |
+| `blacklisted_materials`  | array[string] | List of materials to exclude (blacklist)             |
+| `blacklisted_categories` | array[string] | List of categories to exclude (blacklist)            |
 | `min_padding`            | integer       | Minimum padding between items (completion border)    |
 | `max_padding`            | integer       | Maximum padding between items (completion border)    |
 | `min_line_width`         | integer       | Minimum grid line width                              |
@@ -282,5 +282,3 @@ Content-Type: application/json
 | ----------- |-----------------------| ----------------------------- |
 | 400         | Bad Request           | Missing or invalid parameters |
 | 500         | Internal Server Error | Bingo map generation failed   |
-
-## 5. Updating a Bingo Board
