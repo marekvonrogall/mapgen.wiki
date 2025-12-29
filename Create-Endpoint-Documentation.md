@@ -59,9 +59,9 @@ Content-Type: application/json
 
 | Parameter                | Type          | Required | Default | Description                                          |
 |--------------------------|---------------|----------|---------|------------------------------------------------------|
-| `max_items_per_group`    | integer       | no       | -       | Maximum items allowed per group                      |
-| `max_items_per_material` | integer       | no       | -       | Maximum items allowed per material                   |
-| `max_items_per_category` | integer       | no       | -       | Maximum items allowed per category                   |
+| `max_items_per_group`    | integer       | no       | 1       | Maximum items allowed per group (0 = no limit)       |
+| `max_items_per_material` | integer       | no       | 1       | Maximum items allowed per material (0 = no limit)    |
+| `max_items_per_category` | integer       | no       | 0       | Maximum items allowed per category (0 = no limit)    |
 | `whitelisted_items`      | array[string] | no       | -       | List of items to include (whitelist)                 |
 | `whitelisted_groups`     | array[string] | no       | -       | List of groups to include (whitelist)                |
 | `whitelisted_materials`  | array[string] | no       | -       | List of materials to include (whitelist)             |
