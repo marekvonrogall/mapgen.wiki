@@ -78,14 +78,15 @@ Content-Type: application/json
 
 `settings.colors.*`
 
-| Parameter          | Type   | Required | Default   | Description                          |
-| ------------------ | ------ | -------- |-----------|--------------------------------------|
-| `background_color` | string | no       | `#D6BE96` | Background color (HEX or HTML color) |
-| `foreground_color` | string | no       | `#99876C` | Foreground color (HEX or HTML color) |
-| `line_color`       | string | no       | `#99876C` | Grid line color (HEX or HTML color)  |
-| `border_color`     | string | no       | `#99876C` | Border color (HEX or HTML color)     |
+| Parameter                | Type   | Required | Default            | Description                                                   |
+|--------------------------|--------|----------|--------------------|---------------------------------------------------------------|
+| `background_color`       | string | no       | `#D6BE96`          | Background color (HEX or HTML color)                          |
+| `outer_background_color` | string | no       | `background_color` | Background color outside a centered image (HEX or HTML color) |
+| `foreground_color`       | string | no       | `#99876C`          | Foreground color (HEX or HTML color)                          |
+| `line_color`             | string | no       | `foreground_color` | Grid line color (HEX or HTML color)                           |
+| `border_color`           | string | no       | `foreground_color` | Border color (HEX or HTML color)                              |
 
-> Aliases `bg_color` and `fg_color` map to `background_color` and `foreground_color` respectively.
+> Aliases `bg_color`, `outer_bg_color` and fg_color` map to `background_color`, `outer_background_color` and `foreground_color` respectively.
 
 ### 4.5 Example Request
 
@@ -176,12 +177,13 @@ Content-Type: application/json
 
 `map_raw.settings.colors.*`
 
-| Parameter          | Type   | Description                          |
-| ------------------ | ------ |--------------------------------------|
-| `background_color` | string | Background color (HEX or HTML color) |
-| `foreground_color` | string | Foreground color (HEX or HTML color) |
-| `line_color`       | string | Grid line color (HEX or HTML color)  |
-| `border_color`     | string | Border color (HEX or HTML color)     |
+| Parameter                | Type   | Description                                                   |
+|--------------------------|--------|---------------------------------------------------------------|
+| `background_color`       | string | Background color (HEX or HTML color)                          |
+| `outer_background_color` | string | Background color outside a centered image (HEX or HTML color) |
+| `foreground_color`       | string | Foreground color (HEX or HTML color)                          |
+| `line_color`             | string | Grid line color (HEX or HTML color)                           |
+| `border_color`           | string | Border color (HEX or HTML color)                              |
 
 `map_raw.items.*`
 
