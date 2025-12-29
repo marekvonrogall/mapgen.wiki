@@ -58,14 +58,18 @@ Content-Type: application/json
 `settings.constraints.*`
 
 | Parameter                | Type          | Required | Default | Description                                          |
-| ------------------------ | ------------- | -------- |---------|------------------------------------------------------|
+|--------------------------|---------------|----------|---------|------------------------------------------------------|
 | `max_items_per_group`    | integer       | no       | -       | Maximum items allowed per group                      |
 | `max_items_per_material` | integer       | no       | -       | Maximum items allowed per material                   |
 | `max_items_per_category` | integer       | no       | -       | Maximum items allowed per category                   |
-| `excluded_items`         | array[string] | no       | -       | List of items to exclude                             |
-| `excluded_groups`        | array[string] | no       | -       | List of groups to exclude                            |
-| `excluded_materials`     | array[string] | no       | -       | List of materials to exclude                         |
-| `excluded_categories`    | array[string] | no       | -       | List of categories to exclude                        |
+| `whitelisted_items`      | array[string] | no       | -       | List of items to include (whitelist)                 |
+| `whitelisted_groups`     | array[string] | no       | -       | List of groups to include (whitelist)                |
+| `whitelisted_materials`  | array[string] | no       | -       | List of materials to include (whitelist)             |
+| `whitelisted_categories` | array[string] | no       | -       | List of categories to include (whitelist)            |
+| `blacklisted_items`      | array[string] | no       | -       | List of items to exclude (blacklist)                 |
+| `blacklisted_groups`     | array[string] | no       | -       | List of groups to exclude (blacklist)                |
+| `blacklisted_materials`  | array[string] | no       | -       | List of materials to exclude (blacklist)             |
+| `blacklisted_categories` | array[string] | no       | -       | List of categories to exclude (blacklist)            |
 | `min_padding`            | integer       | no       | -       | Minimum padding between items (completion border)    |
 | `max_padding`            | integer       | no       | -       | Maximum padding between items (completion border)    |
 | `min_line_width`         | integer       | no       | -       | Minimum grid line width                              |
@@ -110,7 +114,7 @@ Content-Type: application/json
       "hard"
     ],
     "constraints": {
-      "excluded_groups": [
+      "blacklisted_groups": [
         "candles",
         "corals"
       ]
@@ -157,14 +161,18 @@ Content-Type: application/json
 `map_raw.settings.constraints.*`
 
 | Parameter                | Type          | Description                                          |
-| ------------------------ | ------------- |------------------------------------------------------|
+|--------------------------|---------------|------------------------------------------------------|
 | `max_items_per_group`    | integer       | Maximum items allowed per group                      |
 | `max_items_per_material` | integer       | Maximum items allowed per material                   |
 | `max_items_per_category` | integer       | Maximum items allowed per category                   |
-| `excluded_items`         | array[string] | List of items to exclude                             |
-| `excluded_groups`        | array[string] | List of groups to exclude                            |
-| `excluded_materials`     | array[string] | List of materials to exclude                         |
-| `excluded_categories`    | array[string] | List of categories to exclude                        |
+| `whitelisted_items`      | array[string] | List of items to include (whitelist)                 |
+| `whitelisted_groups`     | array[string] | List of groups to include (whitelist)                |
+| `whitelisted_materials`  | array[string] | List of materials to include (whitelist)             |
+| `whitelisted_categories` | array[string] | List of categories to include (whitelist)            |
+| `blacklisted_items`      | array[string] | List of items to exclude (blacklist)                 |
+| `blacklisted_groups`     | array[string] | List of groups to exclude (blacklist)                |
+| `blacklisted_materials`  | array[string] | List of materials to exclude                         |
+| `blacklisted_categories` | array[string] | List of categories to exclude                        |
 | `min_padding`            | integer       | Minimum padding between items (completion border)    |
 | `max_padding`            | integer       | Maximum padding between items (completion border)    |
 | `min_line_width`         | integer       | Minimum grid line width                              |
@@ -224,7 +232,7 @@ Content-Type: application/json
         { "name": "team_2", "placement": "top-left" },
         { "name": "team_3", "placement": "top-right" }
       ],
-      "constraints": { "excluded_groups": ["candles", "corals"] }
+      "constraints": { "blacklisted_groups": ["candles", "corals"] }
     },
     "items": [
       {
