@@ -1,5 +1,4 @@
 ## _Table of contents_
-***
 
 ## Home
 
@@ -22,13 +21,17 @@
 
 ## Documentation
 
-* **[Endpoint Documentation](EndpointDocumentation)**
-  * Creating a bingo board
-    * Essentials & Basic Customization
-    * Advanced Constraints
-  * Updating a bingo board
+* **[4. Creating a bingo board](EndpointDocumentation#4-Creating-a-Bingo-Board)**
+  * [4.1 `Create`-Endpoint](EndpointDocumentation#41-Create-Endpoint)
+  * [4.2 Description](EndpointDocumentation#42-Description)
+  * [4.3 Headers](EndpointDocumentation#43-Headers)
+  * [4.4 Request Body Parameters](EndpointDocumentation#44-Request-Body-Parameters)
+  * [4.5 Example Request](EndpointDocumentation#45-Example-Request)
+  * [4.6 Response Body Parameters](EndpointDocumentation#46-Response-Body-Parameters)
+  * [4.7 Example Response](EndpointDocumentation#47-Example-Response)
+  * [4.8 Error Responses](EndpointDocumentation#48-Error-Responses)
+* **[5. Updating a bingo board](EndpointDocumentation#5-Updating-a-Bingo-Board)**
 
 ## Examples & Demonstration
 
-* **[Examples](Examples)**
-* **[Demonstration](https://vrmarek.me/#mapgen-demo)**
+* **[Live Demonstration](https://vrmarek.me/#mapgen-demo)**
