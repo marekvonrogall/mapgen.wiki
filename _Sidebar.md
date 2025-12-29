@@ -31,7 +31,7 @@
   * [4.7 Example Response](Create-Endpoint-Documentation#47-Example-Response)
   * [4.8 Error Responses](Create-Endpoint-Documentation#48-Error-Responses)
 * **[5. Updating a bingo board](Update-Endpoint-Documentation#5-Updating-a-Bingo-Board)**
-  * [5.1 `Create`-Endpoint](Update-Endpoint-Documentation#51-Update-Endpoint)
+  * [5.1 `Update`-Endpoint](Update-Endpoint-Documentation#51-Update-Endpoint)
   * [5.2 Description](Update-Endpoint-Documentation#52-Description)
   * [5.3 Headers](Update-Endpoint-Documentation#53-Headers)
   * [5.4 Request Body Parameters](Update-Endpoint-Documentation#54-Request-Body-Parameters)
