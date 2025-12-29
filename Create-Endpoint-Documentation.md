@@ -57,28 +57,29 @@ Content-Type: application/json
 
 `settings.constraints.*`
 
-| Parameter                | Type          | Required | Default | Description                                          |
-|--------------------------|---------------|----------|---------|------------------------------------------------------|
-| `max_items_per_group`    | integer       | no       | 1       | Maximum items allowed per group (0 = no limit)       |
-| `max_items_per_material` | integer       | no       | 1       | Maximum items allowed per material (0 = no limit)    |
-| `max_items_per_category` | integer       | no       | 0       | Maximum items allowed per category (0 = no limit)    |
-| `whitelisted_items`      | array[string] | no       | -       | List of items to include (whitelist)                 |
-| `whitelisted_groups`     | array[string] | no       | -       | List of groups to include (whitelist)                |
-| `whitelisted_materials`  | array[string] | no       | -       | List of materials to include (whitelist)             |
-| `whitelisted_categories` | array[string] | no       | -       | List of categories to include (whitelist)            |
-| `blacklisted_items`      | array[string] | no       | -       | List of items to exclude (blacklist)                 |
-| `blacklisted_groups`     | array[string] | no       | -       | List of groups to exclude (blacklist)                |
-| `blacklisted_materials`  | array[string] | no       | -       | List of materials to exclude (blacklist)             |
-| `blacklisted_categories` | array[string] | no       | -       | List of categories to exclude (blacklist)            |
-| `min_padding`            | integer       | no       | -       | Minimum padding between items (completion border)    |
-| `max_padding`            | integer       | no       | -       | Maximum padding between items (completion border)    |
-| `min_line_width`         | integer       | no       | -       | Minimum grid line width                              |
-| `max_line_width`         | integer       | no       | -       | Maximum grid line width                              |
-| `min_border_width`       | integer       | no       | -       | Minimum border width                                 |
-| `max_border_width`       | integer       | no       | -       | Maximum border width                                 |
-| `pixel_perfect`          | boolean       | no       | true    | Enable pixel-perfect image placement                 |
-| `fill_board`             | boolean       | no       | true    | Whether the whole board needs to be used             |
-| `center_board`           | boolean       | no       | true    | Whether to center the generated content on the board |
+| Parameter                  | Type          | Required | Default | Description                                          |
+|----------------------------|---------------|----------|---------|------------------------------------------------------|
+| `max_items_per_group`      | integer       | no       | 1       | Maximum items allowed per group (0 = no limit)       |
+| `max_items_per_material`   | integer       | no       | 1       | Maximum items allowed per material (0 = no limit)    |
+| `max_items_per_category`   | integer       | no       | 0       | Maximum items allowed per category (0 = no limit)    |
+| `whitelisted_items`        | array[string] | no       | -       | List of items to include (whitelist)                 |
+| `whitelisted_groups`       | array[string] | no       | -       | List of groups to include (whitelist)                |
+| `whitelisted_materials`    | array[string] | no       | -       | List of materials to include (whitelist)             |
+| `whitelisted_categories`   | array[string] | no       | -       | List of categories to include (whitelist)            |
+| `must_pass_all_whitelists` | boolean       | no       | false   | Whether an item needs to pass all whitelist checks   |
+| `blacklisted_items`        | array[string] | no       | -       | List of items to exclude (blacklist)                 |
+| `blacklisted_groups`       | array[string] | no       | -       | List of groups to exclude (blacklist)                |
+| `blacklisted_materials`    | array[string] | no       | -       | List of materials to exclude (blacklist)             |
+| `blacklisted_categories`   | array[string] | no       | -       | List of categories to exclude (blacklist)            |
+| `min_padding`              | integer       | no       | -       | Minimum padding between items (completion border)    |
+| `max_padding`              | integer       | no       | -       | Maximum padding between items (completion border)    |
+| `min_line_width`           | integer       | no       | -       | Minimum grid line width                              |
+| `max_line_width`           | integer       | no       | -       | Maximum grid line width                              |
+| `min_border_width`         | integer       | no       | -       | Minimum border width                                 |
+| `max_border_width`         | integer       | no       | -       | Maximum border width                                 |
+| `pixel_perfect`            | boolean       | no       | true    | Enable pixel-perfect image placement                 |
+| `fill_board`               | boolean       | no       | true    | Whether the whole board needs to be used             |
+| `center_board`             | boolean       | no       | true    | Whether to center the generated content on the board |
 
 `settings.colors.*`
 
@@ -160,28 +161,29 @@ Content-Type: application/json
 
 `map_raw.settings.constraints.*`
 
-| Parameter                | Type          | Description                                          |
-|--------------------------|---------------|------------------------------------------------------|
-| `max_items_per_group`    | integer       | Maximum items allowed per group                      |
-| `max_items_per_material` | integer       | Maximum items allowed per material                   |
-| `max_items_per_category` | integer       | Maximum items allowed per category                   |
-| `whitelisted_items`      | array[string] | List of items to include (whitelist)                 |
-| `whitelisted_groups`     | array[string] | List of groups to include (whitelist)                |
-| `whitelisted_materials`  | array[string] | List of materials to include (whitelist)             |
-| `whitelisted_categories` | array[string] | List of categories to include (whitelist)            |
-| `blacklisted_items`      | array[string] | List of items to exclude (blacklist)                 |
-| `blacklisted_groups`     | array[string] | List of groups to exclude (blacklist)                |
-| `blacklisted_materials`  | array[string] | List of materials to exclude (blacklist)             |
-| `blacklisted_categories` | array[string] | List of categories to exclude (blacklist)            |
-| `min_padding`            | integer       | Minimum padding between items (completion border)    |
-| `max_padding`            | integer       | Maximum padding between items (completion border)    |
-| `min_line_width`         | integer       | Minimum grid line width                              |
-| `max_line_width`         | integer       | Maximum grid line width                              |
-| `min_border_width`       | integer       | Minimum border width                                 |
-| `max_border_width`       | integer       | Maximum border width                                 |
-| `pixel_perfect`          | boolean       | Enable pixel-perfect image placement                 |
-| `fill_board`             | boolean       | Whether the whole board needs to be used             |
-| `center_board`           | boolean       | Whether to center the generated content on the board |
+| Parameter                  | Type          | Description                                          |
+|----------------------------|---------------|------------------------------------------------------|
+| `max_items_per_group`      | integer       | Maximum items allowed per group                      |
+| `max_items_per_material`   | integer       | Maximum items allowed per material                   |
+| `max_items_per_category`   | integer       | Maximum items allowed per category                   |
+| `whitelisted_items`        | array[string] | List of items to include (whitelist)                 |
+| `whitelisted_groups`       | array[string] | List of groups to include (whitelist)                |
+| `whitelisted_materials`    | array[string] | List of materials to include (whitelist)             |
+| `whitelisted_categories`   | array[string] | List of categories to include (whitelist)            |
+| `must_pass_all_whitelists` | boolean       | Whether an item needs to pass all whitelist checks   |
+| `blacklisted_items`        | array[string] | List of items to exclude (blacklist)                 |
+| `blacklisted_groups`       | array[string] | List of groups to exclude (blacklist)                |
+| `blacklisted_materials`    | array[string] | List of materials to exclude (blacklist)             |
+| `blacklisted_categories`   | array[string] | List of categories to exclude (blacklist)            |
+| `min_padding`              | integer       | Minimum padding between items (completion border)    |
+| `max_padding`              | integer       | Maximum padding between items (completion border)    |
+| `min_line_width`           | integer       | Minimum grid line width                              |
+| `max_line_width`           | integer       | Maximum grid line width                              |
+| `min_border_width`         | integer       | Minimum border width                                 |
+| `max_border_width`         | integer       | Maximum border width                                 |
+| `pixel_perfect`            | boolean       | Enable pixel-perfect image placement                 |
+| `fill_board`               | boolean       | Whether the whole board needs to be used             |
+| `center_board`             | boolean       | Whether to center the generated content on the board |
 
 `map_raw.settings.colors.*`
 
