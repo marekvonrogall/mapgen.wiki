@@ -1,4 +1,4 @@
-## Minecraft Bingo Board Generator
+# Minecraft Bingo Board Generator
 
 `mapgen` is a versatile tool for creating 128x128px bingo boards for the Minecraft Bingo game mode.
 With full control over board layout, difficulty, team configuration, colors, and various other constraints,
@@ -10,14 +10,14 @@ mapgen lets you design highly customized bingo challenges for any scenario.
 
 ***
 
-### Features
+## Features
 
  - **Dynamic board generation:** Create boards with custom grid sizes, difficulties, and flexible game modes.
  - **Item tracking & Bingo detection:** Mark items as completed and detect winning lines. Supports 1-4 teams.
  - **Extensive customization & Color control:** ...borders, line widths, spacing, pixel-perfect layouts, colors, you name it!
  - **Visual & raw output:** Receive boards as 128x128px images and their raw JSON for deeper integration or automation.
 
-### How It Works
+## How It Works
 
 - **Create a board:** Send a POST request to the `create` endpoint with your desired settings, including grid size, difficulties, teams, colors, and constraints.
 - **Update Progress:** Use the `update` endpoint to mark items as completed, track team progress, and automatically detect winning lines.

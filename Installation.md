@@ -1,30 +1,90 @@
-## Installation Guide
+# Installation Guide
 
-The mapgen project consists of two Dockerized services:
+`mapgen` is a Dockerized project for generating bingo boards. It consists of two services:
 
 - `mapgen`: A C# ASP.NET service that handles the bingo board creation logic.
 - `imggen`: A Python/Flask service that generates 128x128px board images and handles visual updates.
 
-Both services are fully containerized, meaning you can run them using Docker Compose.
-Using Nginx as reverse proxy to unify API endpoints under a single domain and serve static images from imggen is strongly recommended.
+Both services are containerized and can be run using Docker Compose.
+Optionally, Nginx can be used as a reverse proxy to unify API endpoints under a single domain and serve generated map images.
 
 This guide walks you through pulling the Docker images, configuring environment variables, and running the services with Docker Compose.
 
 ***
 
-### Docker Images
+## 1. Quick Start
 
-You can run the prebuilt images directly from GitHub Container Registry:
+Run mapgen quickly with the following steps. Ideal for developing and testing.
+
+### 1.1 Pull Docker Images
+
+You can pull the prebuilt images directly from GitHub Container Registry:
 ```bash
 docker pull ghcr.io/marekvonrogall/mapgen/mapgen:latest
 docker pull ghcr.io/marekvonrogall/mapgen/imggen:latest
 ```
 
-Both images are ready-to-run but allow dynamic configuration of ports using environment variables.
+### 1.2 Minimal Docker Compose Configuration
 
-### Using Docker Compose
+A minimal `docker-compose.yml`:
 
-Here is a fully functional `docker-compose.yml` example that runs both services along with an Nginx api gateway.
+```yaml
+services:
+  # mapgen service
+  mapgen:
+    image: ghcr.io/marekvonrogall/mapgen/mapgen:latest
+    ports:
+      - "5001:5001"
+  
+  # imggen service
+  imggen:
+    image: ghcr.io/marekvonrogall/mapgen/imggen:latest
+    volumes:
+      - imggen-public:/app/public # Required volume for storing images
+
+volumes:
+  imggen-public:
+
+```
+
+_Both `mapgen` and `imggen` have default ports configured. To use custom ports, refer to the [Environment Variables](#21-environment-variables) section._
+
+### 1.3 Starting the Stack
+
+Start all services:
+
+```bash
+docker-compose up -d
+```
+
+### 1.4 Accessing the API
+
+| Action           | Endpoint                                |
+|------------------| --------------------------------------- |
+| Create Bingo Map | `POST http://localhost:5001/Map/create` |
+| Update Bingo Map | `POST http://localhost:5001/Map/update` |
+
+> [!Note]
+> Without Nginx, generated images are not automatically served.
+> To access them directly, you would need to configure Flask to serve static files.
+
+## 2. Advanced Configuration
+
+Run mapgen using Nginx as a reverse proxy. Ideal for production environments.
+
+### 2.1 Environment Variables
+
+Both images support dynamic port configuration using environment variables.
+
+| Variable      | Service | Default | Description                                      |
+| ------------- |---------| ------- |--------------------------------------------------|
+| `MAPGEN_PORT` | mapgen  | 5001    | Port mapgen listens on inside the container      |
+| `IMGGEN_PORT` | imggen  | 5000    | Port imggen/gunicorn listens on inside container |
+| `IMGGEN_URL`  | mapgen  | http://imggen:5000 | The internal URL that mapgen uses to communicate with the imggen service within the Docker network |
+
+### 2.2 Full Docker Compose Configuration
+
+A complete `docker-compose.yml` with Nginx reverse proxy:
 
 ```yaml
 services:
@@ -33,16 +93,19 @@ services:
     image: ghcr.io/marekvonrogall/mapgen/mapgen:latest
     environment:
       - MAPGEN_PORT=5001
+      - IMGGEN_URL=http://imggen:5000
     ports:
       - "5001:5001"
+    networks:
+      - bingo-net
 
   # imggen service
   imggen:
     image: ghcr.io/marekvonrogall/mapgen/imggen:latest
     environment:
       - IMGGEN_PORT=5000
-    ports:
-      - "5000:5000"
+    networks:
+      - bingo-net
     volumes:
       - imggen-public:/app/public # Required volume for storing images
 
@@ -52,6 +115,8 @@ services:
     ports:
       - "80:80"
       - "443:443"
+    networks:
+      - bingo-net
     depends_on:
       - mapgen
       - imggen
@@ -61,12 +126,21 @@ services:
 
 volumes:
   imggen-public:
-
+networks:
+  bingo-net:
 ```
 
-### Configuring a Reverse Proxy using Nginx
+In this configuration, we’ve added an Nginx reverse proxy and a dedicated Docker network (bingo-net) to allow all services to communicate internally.
 
-To unify API endpoints under a single domain and serve images, use Nginx as a reverse proxy.
+- Ports: mapgen and imggen use environment variables (MAPGEN_PORT and IMGGEN_PORT) to configure their container ports, while Nginx exposes 80 and 443 for HTTP/HTTPS access.
+- Volumes: The imggen-public volume is shared between imggen and Nginx to serve generated images.
+- Networks: Using a dedicated network ensures that mapgen can reach imggen via the internal URL (http://imggen:5000) without exposing imggen directly to the host.
+
+## 3. Nginx Reverse Proxy
+
+Use Nginx to unify API endpoints and serve generated map images.
+
+### 3.1 Configuration
 
 Example `nginx.conf`:
 
@@ -84,74 +158,34 @@ http {
         listen 80;
         server_name api.example.com;
 
-        location /ping {
-            proxy_pass http://mapgen:5001/Map/ping;
-        }
-
-        location /create {
-            proxy_pass http://mapgen:5001/Map/create;
-        }
-
-        location /update {
-            proxy_pass http://imggen:5000/generate;
-            proxy_set_header Content-Type application/json;
-            proxy_set_header X-Real-IP $remote_addr;
-            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-            proxy_set_header X-Forwarded-Proto $scheme;
-        }
-
-        location /public {
-            alias /app/public/;
-            autoindex on;
-        }
+        location /ping { proxy_pass http://mapgen:5001/Map/ping; }
+        location /create { proxy_pass http://mapgen:5001/Map/create; }
+        location /update { proxy_pass http://mapgen:5001/Map/update; }
+        location /public { alias /app/public/; autoindex on; }
     }
 }
 ```
 
 - Replace `api.example.com` with your domain (or localhost).
+- Nginx routes API requests to `mapgen` and serves images from `imggen`.
  
-### Optional HTTPS Setup
+### 3.2 Optional HTTPS Setup
 
-If you want to serve the mapgen api and imggen images over HTTPS with proper SSL/TLS certificates, 
-you will need to configure both Docker Compose and Nginx accordingly.
+To serve content over HTTPS:    
+- Obtain SSL certificates (e.g., via Let’s Encrypt).
+- Mount certificates into the Nginx container.
+- Update Nginx to listen on port 443 with ssl directives.
+- Adjust Docker Compose to expose port 443.
 
-- mapgen and imggen run as Docker services, and Nginx can act as a reverse proxy to handle HTTPS termination.
-- Make sure you have valid SSL certificates (for example, from Let’s Encrypt) mounted into the Nginx container.
-- The Compose file and Nginx configuration must include the appropriate ports and listen 443 ssl; directives.
+Reference production-ready configurations:
 
-For reference, you can check out this full production-ready setup:
+- [Docker Compose (Deploy)](https://github.com/marekvonrogall/mapgen/blob/main/docker-compose-deploy.yml)
+- [Nginx Configuration](https://github.com/marekvonrogall/mapgen/blob/main/src/nginx/nginx.conf)
 
-- Docker Compose: [docker-compose-deploy.yml](https://github.com/marekvonrogall/mapgen/blob/main/docker-compose-deploy.yml)
-- Nginx Configuration: [nginx.conf](https://github.com/marekvonrogall/mapgen/blob/main/src/nginx/nginx.conf)
+### 3.3 Accessing the API
 
-### Running the Stack
-
-Start all services:
-
-```bash
-docker-compose up -d
-```
-
-- mapgen will listen on port 5001
-- imggen will listen on port 5000
-- Nginx will serve the api on port 80
-
-### Accessing the API
-
-**Without Nginx:**
-
-- Create Bingo Map: POST http://localhost:5001/Map/create
-- Update Board Map: POST http://localhost:5000/generate
-
-**With Nginx:**
-
-- Create Bingo Map: POST http://api.example.com/create
-- Update Board Map: POST http://api.example.com/update
-- Get Bingo Map Image: GET http://api.example.com/public/<image.png>
-
-### Environment Variables
-
-| Variable      | Service | Default | Description                                      |
-| ------------- |---------| ------- |--------------------------------------------------|
-| `MAPGEN_PORT` | mapgen  | 5001    | Port mapgen listens on inside the container      |
-| `IMGGEN_PORT` | imggen  | 5000    | Port imggen/gunicorn listens on inside container |
+| Action              | Endpoint                                        |
+|---------------------| ----------------------------------------------- |
+| Create Bingo Map    | `POST http://api.example.com/create`            |
+| Update Bingo Map    | `POST http://api.example.com/update`            |
+| Get Bingo Map Image | `GET http://api.example.com/public/<image.png>` |
