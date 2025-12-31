@@ -23,6 +23,8 @@ mapgen lets you design highly customized bingo challenges for any scenario.
 - **Update Progress:** Use the `update` endpoint to mark items as completed, track team progress, and automatically detect winning lines.
 - **Render & Play:** Receive updated board images (128x128px) showing completed items and bingo wins, or use the raw JSON for advanced integration.
 
+![mapgen example boards](https://github.com/marekvonrogall/mapgen/blob/main/assets/mapgen_demo_512x512.gif)
+
 ***
 
 ### Resources
