@@ -12,3 +12,5 @@ This page contains an overview of available categories.
 - natural_blocks
 - redstone_blocks
 - tools_and_utilities
+
+**References:** [Items](Items)

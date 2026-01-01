@@ -256,3 +256,5 @@ This page contains an overview of available materials.
 - wool
 - writable
 - zombie
+
+**References:** [Items](Items)

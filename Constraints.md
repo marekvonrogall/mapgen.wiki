@@ -2,195 +2,196 @@
 
 A detailed overview of the available constraints.
 
-Constraints either affect the **selection of items** or the **appearance of the map**.
+Constraints either affect the **selection of items** or the **appearance of the map**. 
+Using constraints is **optional**.
 
-## Functional Constraints
+#### Functional Constraints
 
-### `max_items_per_category`:
+##### `max_items_per_category`:
 
-**Description:**
+- **Description:**
 Defines the max amount of items generated on a board that belong to the same category.
 Disabled by setting the constraint to 0.
+- **Type:** Integer
+- **Default:** 0
 
-**Default:** 0
+**References:** [Items](Items), [Available Categories](Categories#Available-Categories)
 
-**References:** [Items](Items), [Available Categories](Categories#Available-Categories)#
+##### `max_items_per_group`:
 
-### `max_items_per_group`:
-
-**Description:**
+- **Description:**
 Defines the max amount of items generated on a board that belong to the same group.
 Disabled by setting the constraint to 0.
-
-**Default:** 1
+- **Type:** Integer
+- **Default:** 1
 
 **References:** [Items](Items), [Available Groups](Groups#Available-Groups)
 
-### `max_items_per_material`:
+##### `max_items_per_material`:
 
-**Description:**
+- **Description:**
 Defines the max amount of items generated on a board that belong to the same material.
 Disabled by setting the constraint to 0.
-
-**Default:** 1
+- **Type:** Integer
+- **Default:** 1
 
 **References:** [Items](Items), [Available Materials](Materials#Available-Materials)
 
-### `whitelisted_items`:
+##### `whitelisted_items`:
 
-**Description:**
+- **Description:**
 Specifies a list of item IDs that are allowed to be selected.
 If defined, only items present in this list may be used during generation.
-
-**Default:** *Not set*
+- **Type:** Array[string]
+- **Default:** *Not set*
 
 **References:** [Items](Items)
 
-### `whitelisted_categories`:
+#### `whitelisted_categories`:
 
-**Description:**
+- **Description:**
 Specifies a list of categories that are allowed to be selected.
 Only items belonging to one of these categories may be used.
-
-**Default:** *Not set*
+- **Type:** Array[string]
+- **Default:** *Not set*
 
 **References:** [Items](Items), [Available Categories](Categories#Available-Categories)
 
 
-### `whitelisted_groups`:
+#### `whitelisted_groups`:
 
-**Description:**
+- **Description:**
 Specifies a list of groups that are allowed to be selected.
 Only items belonging to one of these groups may be used.
-
-**Default:** *Not set*
+- **Type:** Array[string]
+- **Default:** *Not set*
 
 **References:** [Items](Items), [Available Groups](Groups#Available-Groups)
 
-### `whitelisted_materials`:
+#### `whitelisted_materials`:
 
-**Description:**
+- **Description:**
 Specifies a list of materials that are allowed to be selected.
 Only items made from one of these materials may be used.
-
-**Default:** *Not set*
+- **Type:** Array[string]
+- **Default:** *Not set*
 
 **References:** [Items](Items), [Available Materials](Materials#Available-Materials)
 
-### `must_pass_all_whitelists`:
+#### `must_pass_all_whitelists`:
 
-**Description:**
+- **Description:**
 Determines how multiple whitelist constraints are combined.
+  * If `false`, an item may pass **any** whitelist to be included.
+  * If `true`, an item must pass **all** defined whitelists to be included.
+- **Type:** Boolean
+- **Default:** `false`
 
-* If `false`, an item may pass **any** whitelist to be included.
-* If `true`, an item must pass **all** defined whitelists to be included.
+#### `blacklisted_items`:
 
-**Default:** `false`
-
-### `blacklisted_items`:
-
-**Description:**
+- **Description:**
 Specifies a list of item IDs that are explicitly excluded from selection.
-
-**Default:** *Not set*
+- **Type:** Array[string]
+- **Default:** *Not set*
 
 **References:** [Items](Items)
 
-### `blacklisted_categories`:
+#### `blacklisted_categories`:
 
-**Description:**
+- **Description:**
 Specifies a list of categories that are excluded from selection.
 Items belonging to these categories will never be used.
-
-**Default:** *Not set*
+- **Type:** Array[string]
+- **Default:** *Not set*
 
 **References:** [Items](Items), [Available Categories](Categories#Available-Categories)
 
-### `blacklisted_groups`:
+#### `blacklisted_groups`:
 
-**Description:**
+- **Description:**
 Specifies a list of groups that are excluded from selection.
 Items belonging to these groups will never be used.
-
-**Default:** *Not set*
+- **Type:** Array[string]
+- **Default:** *Not set*
 
 **References:** [Items](Items), [Available Groups](Groups#Available-Groups)
 
-### `blacklisted_materials`:
+#### `blacklisted_materials`:
 
-**Description:**
+- **Description:**
 Specifies a list of materials that are excluded from selection.
 Items made from these materials will never be used.
-
-**Default:** *Not set*
+- **Type:** Array[string]
+- **Default:** *Not set*
 
 **References:** [Available Materials](Materials#Available-Materials)
 
 ## Visual Constraints
 
-### `min_padding`:
+#### `min_padding`:
 
-**Description:**
+- **Description:**
 Defines the minimum amount of padding between an item and the grid lines on the board.
 The available padding also defines the width when drawing the completion status of an item.
+- **Type:** Integer
+- **Default:** *Not set*
 
-**Default:** *Not set*
+#### `max_padding`:
 
-### `max_padding`:
-
-**Description:**
+- **Description:**
 Defines the maximum amount of padding between an item and the grid lines on the board.
 The available padding also defines the width when drawing the completion status of an item.
-**Default:** *Not set*
+- **Type:** Integer
+- **Default:** *Not set*
 
-### `min_line_width`:
+#### `min_line_width`:
 
-**Description:**
+- **Description:**
 Defines the minimum width of grid lines. Grid lines visually separate the board in rows and columns.
+- **Type:** Integer
+- **Default:** *Not set*
 
-**Default:** *Not set*
+#### `max_line_width`:
 
-### `max_line_width`:
-
-**Description:**
+- **Description:**
 Defines the maximum width of grid lines. Grid lines visually separate the board in rows and columns.
+- **Type:** Integer
+- **Default:** *Not set*
 
-**Default:** *Not set*
+#### `min_border_width`:
 
-### `min_border_width`:
-
-**Description:**
+- **Description:**
 Defines the minimum width of the image's border.
+- **Type:** Integer
+- **Default:** *Not set*
 
-**Default:** *Not set*
+#### `max_border_width`:
 
-### `max_border_width`:
-
-**Description:**
+- **Description:**
 Defines the maximum width of the image's border.
+- **Type:** Integer
+- **Default:** *Not set*
 
-**Default:** *Not set*
+#### `pixel_perfect`:
 
-### `pixel_perfect`:
-
-**Description:**
+- **Description:**
 Ensures images are positioned on whole-pixel coordinates, preventing placement on fractional positions.
 If disabled, images may render at sub-pixel positions, potentially causing distortion.
+- **Type:** Boolean
+- **Default:** `true`
 
-**Default:** `true`
+#### `fill_board`:
 
-### `fill_board`:
-
-**Description:**
+- **Description:**
 Determines whether generated content must fill the entire board.
 If `false`, only part of the board will be filled.
+- **Type:** Boolean
+- **Default:** `true`
 
-**Default:** `true`
+#### `center_board`:
 
-### `center_board`:
-
-**Description:**
+- **Description:**
 Determines whether the generated content is centered on the board.
 Useful if `fill_board` has been set to `false`.
-
-**Default:** `true`
+- **Type:** Boolean
+- **Default:** `true`

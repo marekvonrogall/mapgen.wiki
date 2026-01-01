@@ -168,3 +168,5 @@ This page contains an overview of available groups.
 - wooden_trapdoors
 - wool
 - wool_carpets
+
+**References:** [Items](Items)

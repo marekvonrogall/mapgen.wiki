@@ -45,7 +45,7 @@ Content-Type: application/json
 > - `circular`: Items are arranged in rings. Difficulty gradient: the outermost contains easier items, the innermost ring the harder ones. The center item will be one difficulty level harder than the hardest input difficulty.
 > - `flipped`: Items are arranged in rings. Difficulty gradient is inverted: the outermost ring contains harder items, the innermost ring the easier ones. The center item will be one difficulty level easier than the easiest input difficulty.
 
-**References:** [Constraints](Constraints)
+**References:** [Difficulties](Difficulties), [Constraints](Constraints)
 
 `settings.teams.*`
 
@@ -157,7 +157,7 @@ Content-Type: application/json
 | `constraints`    | object        | Generation constraints                                                           |
 | `colors`         | object        | Color overrides                                                                  |
 
-**References:** [Constraints](Constraints)
+**References:** [Difficulties](Difficulties), [Constraints](Constraints)
 
 `map_raw.settings.teams.*`
 
@@ -169,31 +169,7 @@ Content-Type: application/json
 
 `map_raw.settings.constraints.*`
 
-| Parameter                  | Type          | Description                                          |
-|----------------------------|---------------|------------------------------------------------------|
-| `max_items_per_group`      | integer       | Maximum items allowed per group                      |
-| `max_items_per_material`   | integer       | Maximum items allowed per material                   |
-| `max_items_per_category`   | integer       | Maximum items allowed per category                   |
-| `whitelisted_items`        | array[string] | List of items to include (whitelist)                 |
-| `whitelisted_groups`       | array[string] | List of groups to include (whitelist)                |
-| `whitelisted_materials`    | array[string] | List of materials to include (whitelist)             |
-| `whitelisted_categories`   | array[string] | List of categories to include (whitelist)            |
-| `must_pass_all_whitelists` | boolean       | Whether an item needs to pass all whitelist checks   |
-| `blacklisted_items`        | array[string] | List of items to exclude (blacklist)                 |
-| `blacklisted_groups`       | array[string] | List of groups to exclude (blacklist)                |
-| `blacklisted_materials`    | array[string] | List of materials to exclude (blacklist)             |
-| `blacklisted_categories`   | array[string] | List of categories to exclude (blacklist)            |
-| `min_padding`              | integer       | Minimum padding between items (completion border)    |
-| `max_padding`              | integer       | Maximum padding between items (completion border)    |
-| `min_line_width`           | integer       | Minimum grid line width                              |
-| `max_line_width`           | integer       | Maximum grid line width                              |
-| `min_border_width`         | integer       | Minimum border width                                 |
-| `max_border_width`         | integer       | Maximum border width                                 |
-| `pixel_perfect`            | boolean       | Enable pixel-perfect image placement                 |
-| `fill_board`               | boolean       | Whether the whole board needs to be used             |
-| `center_board`             | boolean       | Whether to center the generated content on the board |
-
-**References:** [Constraints](Constraints), [Items](Items), [Categories](Categories), [Groups](Groups), [Materials](Materials)
+**References:** [Constraints](Constraints)
 
 `map_raw.settings.colors.*`
 
