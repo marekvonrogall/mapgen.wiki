@@ -45,6 +45,8 @@ Content-Type: application/json
 > - `circular`: Items are arranged in rings. Difficulty gradient: the outermost contains easier items, the innermost ring the harder ones. The center item will be one difficulty level harder than the hardest input difficulty.
 > - `flipped`: Items are arranged in rings. Difficulty gradient is inverted: the outermost ring contains harder items, the innermost ring the easier ones. The center item will be one difficulty level easier than the easiest input difficulty.
 
+**References:** [Constraints](Constraints)
+
 `settings.teams.*`
 
 | Parameter   | Type   | Required | Default | Description                     |
@@ -80,6 +82,8 @@ Content-Type: application/json
 | `pixel_perfect`            | boolean       | no       | true    | Enable pixel-perfect image placement                 |
 | `fill_board`               | boolean       | no       | true    | Whether the whole board needs to be used             |
 | `center_board`             | boolean       | no       | true    | Whether to center the generated content on the board |
+
+**References:** [Constraints](Constraints), [Items](Items), [Categories](Categories), [Groups](Groups), [Materials](Materials)
 
 `settings.colors.*`
 
@@ -138,6 +142,8 @@ Content-Type: application/json
 | `settings` | object | Bingo configuration object             |
 | `items`    | object | Generated item data of the bingo board |
 
+**References:** [Items](Items)
+
 `map_raw.settings.*`
 
 | Parameter        | Type          | Description                                                                      |
@@ -150,6 +156,8 @@ Content-Type: application/json
 | `teams`          | array[object] | Team configuration                                                               |
 | `constraints`    | object        | Generation constraints                                                           |
 | `colors`         | object        | Color overrides                                                                  |
+
+**References:** [Constraints](Constraints)
 
 `map_raw.settings.teams.*`
 
@@ -185,6 +193,8 @@ Content-Type: application/json
 | `fill_board`               | boolean       | Whether the whole board needs to be used             |
 | `center_board`             | boolean       | Whether to center the generated content on the board |
 
+**References:** [Constraints](Constraints), [Items](Items), [Categories](Categories), [Groups](Groups), [Materials](Materials)
+
 `map_raw.settings.colors.*`
 
 | Parameter                | Type   | Description                                                   |
@@ -206,6 +216,8 @@ Content-Type: application/json
 | `sprite`     | string  | Path to item sprite image                      |
 | `difficulty` | string  | Difficulty level of the item                   |
 | `completed`  | object  | Completion status per team (`team_name: bool`) |
+
+**References:** [Items](Items)
 
 
 `map_raw.items.completed.*`
