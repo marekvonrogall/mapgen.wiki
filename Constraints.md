@@ -5,7 +5,7 @@ A detailed overview of the available constraints.
 Constraints either affect the **selection of items** or the **appearance of the map**. 
 Using constraints is **optional**.
 
-#### Functional Constraints
+### Functional Constraints
 
 ##### `max_items_per_category`:
 
@@ -15,7 +15,7 @@ Disabled by setting the constraint to 0.
 - **Type:** Integer
 - **Default:** 0
 
-**References:** [Items](Items), [Available Categories](Categories#Available-Categories)
+**References:** [Items](Items), [Categories](Categories)
 
 ##### `max_items_per_group`:
 
@@ -25,7 +25,7 @@ Disabled by setting the constraint to 0.
 - **Type:** Integer
 - **Default:** 1
 
-**References:** [Items](Items), [Available Groups](Groups#Available-Groups)
+**References:** [Items](Items), [Groups](Groups)
 
 ##### `max_items_per_material`:
 
@@ -35,7 +35,7 @@ Disabled by setting the constraint to 0.
 - **Type:** Integer
 - **Default:** 1
 
-**References:** [Items](Items), [Available Materials](Materials#Available-Materials)
+**References:** [Items](Items), [Materials](Materials)
 
 ##### `whitelisted_items`:
 
@@ -55,7 +55,7 @@ Only items belonging to one of these categories may be used.
 - **Type:** Array[string]
 - **Default:** *Not set*
 
-**References:** [Items](Items), [Available Categories](Categories#Available-Categories)
+**References:** [Items](Items), [Categories](Categories)
 
 
 #### `whitelisted_groups`:
@@ -66,7 +66,7 @@ Only items belonging to one of these groups may be used.
 - **Type:** Array[string]
 - **Default:** *Not set*
 
-**References:** [Items](Items), [Available Groups](Groups#Available-Groups)
+**References:** [Items](Items), [Groups](Groups)
 
 #### `whitelisted_materials`:
 
@@ -76,7 +76,7 @@ Only items made from one of these materials may be used.
 - **Type:** Array[string]
 - **Default:** *Not set*
 
-**References:** [Items](Items), [Available Materials](Materials#Available-Materials)
+**References:** [Items](Items), [Materials](Materials)
 
 #### `must_pass_all_whitelists`:
 
@@ -104,7 +104,7 @@ Items belonging to these categories will never be used.
 - **Type:** Array[string]
 - **Default:** *Not set*
 
-**References:** [Items](Items), [Available Categories](Categories#Available-Categories)
+**References:** [Items](Items), [Categories](Categories)
 
 #### `blacklisted_groups`:
 
@@ -114,7 +114,7 @@ Items belonging to these groups will never be used.
 - **Type:** Array[string]
 - **Default:** *Not set*
 
-**References:** [Items](Items), [Available Groups](Groups#Available-Groups)
+**References:** [Items](Items), [Groups](Groups)
 
 #### `blacklisted_materials`:
 
@@ -124,9 +124,9 @@ Items made from these materials will never be used.
 - **Type:** Array[string]
 - **Default:** *Not set*
 
-**References:** [Available Materials](Materials#Available-Materials)
+**References:** [Items](Items), [Materials](Materials)
 
-## Visual Constraints
+### Visual Constraints
 
 #### `min_padding`:
 
