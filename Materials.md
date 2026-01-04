@@ -3,6 +3,7 @@
 This page contains an overview of available materials.
 
 ### Available Materials:
+
 - acacia
 - allium
 - amethyst

@@ -3,6 +3,7 @@
 This page contains an overview of available categories.
 
 ### Available Categories:
+
 - building_blocks
 - colored_blocks
 - combat

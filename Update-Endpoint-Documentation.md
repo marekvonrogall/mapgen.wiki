@@ -1,6 +1,8 @@
 # Endpoint Documentation
 
-This documentation assumes that you have already set up Nginx as a reverse proxy as described in [3. Nginx Reverse Proxy](Installation#3-Nginx-Reverse-Proxy), so that all API endpoints are accessible via the configured domain and routing.
+This documentation assumes that you have already set up Nginx as a reverse proxy as described
+in [3. Nginx Reverse Proxy](Installation#3-Nginx-Reverse-Proxy), so that all API endpoints are accessible via the
+configured domain and routing.
 
 ## 5. Updating a Bingo Board
 

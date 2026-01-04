@@ -3,6 +3,7 @@
 This page contains an overview of available groups.
 
 ### Available groups:
+
 - acacia_logs
 - anvil
 - armadillo_food

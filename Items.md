@@ -3,7 +3,7 @@
 This page contains an overview of available items and their id, name, category, group, material, difficulty & version.
 
 
->[!NOTE]
+> [!NOTE]
 > Version tags reflect the minimum supported Minecraft version, not the original release version of an item.
 > Since this plugin supports Minecraft 1.8+, all items introduced before 1.8 are labeled as 1.8.
 
