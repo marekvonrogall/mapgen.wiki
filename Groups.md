@@ -139,6 +139,7 @@ This page contains an overview of available groups.
 - smelts_to_glass
 - sniffer_food
 - soul_fire_base_blocks
+- spears
 - spruce_logs
 - stairs
 - stone_bricks

@@ -33,22 +33,29 @@ Content-Type: application/json
 | Parameter        | Type          | Required | Default                   | Description                                                                      |
 |------------------|---------------|----------|---------------------------|----------------------------------------------------------------------------------|
 | `grid_size`      | integer       | no       | 5                         | Bingo board grid size                                                            |
-| `game_mode`      | string        | no       | `1P`                      | Game mode (`1P`, `2P`, `3P`, `4P`)                                               |
-| `game_version`   | string        | no       | latest (`1.21.10`)        | Minecraft Game version (`1.8.0`-`1.21.10`)                                       |
-| `placement_mode` | string        | no       | `circular`                | Item placement mode (`random`, `circular`, `flipped`)                            |
+| `game_mode`      | string        | no       | `bingo`                   | Game mode (`bingo`, `lockout`)                                                   |
+| `team_count`     | integer       | no       | `teams.count` or 1        | Amount of teams playing                                                          |
+| `game_version`   | string        | no       | latest (`26.1.2`)         | Minecraft Game version (`1.8.0`-`26.1.2`)                                        |
+| `placement_mode` | string        | no       | `lines`                   | Item placement mode (`random`, `circular`, `flipped`)                            |
 | `difficulties`   | array[string] | no       | `easy`, `medium`, `heard` | Allowed difficulties (`very easy`, `easy`, `medium`, `hard`, `very hard`, `all`) |
 | `teams`          | array[object] | no       | object                    | Team configuration                                                               |
 | `constraints`    | object        | no       | -                         | Generation constraints                                                           |
 | `colors`         | object        | no       | -                         | Color overrides                                                                  |
 
 > [!NOTE]
-> The game mode defines the way items are placed on a board.
+> The game mode defines your bingo experience. Players can choose between two game modes:
+> - `bingo`: The normal bingo experience. First team to get a bingo wins.
+> - `lockout`: Items can only be collected by one team. First team to get a bingo wins. If there are no combinations
+    left to get a bingo, the team that collects the majority of items wins.
+>
+> The placement mode affects the board generation.
+> - `lines` _(default)_: Items are placed randomly on the board. The middle item will be the hardest item on the board.
+    Every row/column will feature at least one second-hardest rated item.
 > - `random`: Items are placed completely randomly on the board. No consideration is given to difficulty.
 > - `circular`: Items are arranged in rings. Difficulty gradient: the outermost contains easier items, the innermost
-    ring the harder ones. The center item will be one difficulty level harder than the hardest input difficulty.
+    ring the harder ones.
 > - `flipped`: Items are arranged in rings. Difficulty gradient is inverted: the outermost ring contains harder items,
-    the innermost ring the easier ones. The center item will be one difficulty level easier than the easiest input
-    difficulty.
+    the innermost ring the easier ones.
 
 **References:** [Difficulties](Difficulties), [Constraints](Constraints)
 
@@ -62,6 +69,9 @@ Content-Type: application/json
 
 > Default for `settings.teams`: system-generated teams if omitted. Team naming: `team_${i}`
 
+> [!NOTE]
+> The game mode `lockout` only tolerates the placement mode `full`.
+
 `settings.constraints.*`
 
 | Parameter                  | Type          | Required | Default | Description                                               |
@@ -69,6 +79,7 @@ Content-Type: application/json
 | `max_items_per_group`      | integer       | no       | 1       | Maximum items allowed per group (0 = no limit)            |
 | `max_items_per_material`   | integer       | no       | 1       | Maximum items allowed per material (0 = no limit)         |
 | `max_items_per_category`   | integer       | no       | 0       | Maximum items allowed per category (0 = no limit)         |
+| `difficulty_offset`        | integer       | no       | 0       | Difficulty offset for the center item on the bingo board  |
 | `whitelisted_items`        | array[string] | no       | -       | List of items to include (whitelist)                      |
 | `whitelisted_groups`       | array[string] | no       | -       | List of groups to include (whitelist)                     |
 | `whitelisted_materials`    | array[string] | no       | -       | List of materials to include (whitelist)                  |
@@ -90,7 +101,7 @@ Content-Type: application/json
 | `center_board`             | boolean       | no       | true    | Whether to center the generated content on the board      |
 
 **References:**
-[Constraints](Constraints), [Items](Items), [Categories](Categories), [Groups](Groups), [Materials](Materials)
+[Constraints](Constraints), [Items](Items), [Categories](Categories), [Difficulties](Difficulties), [Groups](Groups), [Materials](Materials)
 
 `settings.colors.*`
 
@@ -121,8 +132,9 @@ Content-Type: application/json
 {
   "settings": {
     "grid_size": 2,
-    "game_mode": "3P",
-    "game_version": "1.21.10",
+    "game_mode": "lockout",
+    "team_count": 3,
+    "game_version": "26.1.2",
     "placement_mode": "flipped",
     "difficulties": [
       "easy",
@@ -160,8 +172,9 @@ Content-Type: application/json
 | Parameter        | Type          | Description                                                                      |
 |------------------|---------------|----------------------------------------------------------------------------------|
 | `grid_size`      | integer       | Bingo board grid size                                                            |
-| `game_mode`      | string        | Game mode (`1P`, `2P`, `3P`, `4P`)                                               |
-| `game_version`   | string        | Minecraft Game version (`1.8.0`-`1.21.10`)                                       |
+| `game_mode`      | string        | Game mode (`bingo`, `lockout`)                                                   |
+| `team_count`     | integer       | Amount of teams playing                                                          |
+| `game_version`   | string        | Minecraft Game version (`1.8.0`-`26.1.2`)                                        |
 | `placement_mode` | string        | Item placement mode (`random`, `circular`, `flipped`)                            |
 | `difficulties`   | array[string] | Allowed difficulties (`very easy`, `easy`, `medium`, `hard`, `very hard`, `all`) |
 | `teams`          | array[object] | Team configuration                                                               |
@@ -218,12 +231,13 @@ Content-Type: application/json
 
 ```json
 {
-  "map_url": "/public/c6d9b428-1795-44ce-90b1-4d050e43140d.png",
+  "map_url": "/public/f9d0c8d0-6d12-4999-9345-6defa1eae1a2.png",
   "map_raw": {
     "settings": {
       "grid_size": 2,
-      "game_mode": "3P",
-      "game_version": "1.20.4",
+      "game_mode": "lockout",
+      "team_count": 3,
+      "game_version": "26.1.2",
       "placement_mode": "flipped",
       "difficulties": [
         "easy",
@@ -233,15 +247,15 @@ Content-Type: application/json
       "teams": [
         {
           "name": "team_1",
-          "placement": "bottom"
+          "placement": "full"
         },
         {
           "name": "team_2",
-          "placement": "top-left"
+          "placement": "full"
         },
         {
           "name": "team_3",
-          "placement": "top-right"
+          "placement": "full"
         }
       ],
       "constraints": {
@@ -255,10 +269,10 @@ Content-Type: application/json
       {
         "row": 0,
         "column": 0,
-        "id": "cocoa_beans",
-        "name": "Cocoa Beans",
-        "sprite": "sprites/cocoa_beans.png",
-        "difficulty": "easy",
+        "id": "mushroom_stem",
+        "name": "Mushroom Stem",
+        "sprite": "sprites/mushroom_stem.png",
+        "difficulty": "medium",
         "completed": {
           "team_1": false,
           "team_2": false,
@@ -268,10 +282,10 @@ Content-Type: application/json
       {
         "row": 0,
         "column": 1,
-        "id": "crimson_fence_gate",
-        "name": "Crimson Fence Gate",
-        "sprite": "sprites/crimson_fence_gate.png",
-        "difficulty": "medium",
+        "id": "cherry_leaves",
+        "name": "Cherry Leaves",
+        "sprite": "sprites/cherry_leaves.png",
+        "difficulty": "easy",
         "completed": {
           "team_1": false,
           "team_2": false,
@@ -281,10 +295,10 @@ Content-Type: application/json
       {
         "row": 1,
         "column": 0,
-        "id": "blade_pottery_sherd",
-        "name": "Blade Pottery Sherd",
-        "sprite": "sprites/blade_pottery_sherd.png",
-        "difficulty": "hard",
+        "id": "red_sandstone_stairs",
+        "name": "Red Sandstone Stairs",
+        "sprite": "sprites/red_sandstone_stairs.png",
+        "difficulty": "medium",
         "completed": {
           "team_1": false,
           "team_2": false,
@@ -294,10 +308,10 @@ Content-Type: application/json
       {
         "row": 1,
         "column": 1,
-        "id": "cobblestone",
-        "name": "Cobblestone",
-        "sprite": "sprites/cobblestone.png",
-        "difficulty": "very easy",
+        "id": "hopper_minecart",
+        "name": "Minecart with Hopper",
+        "sprite": "sprites/hopper_minecart.png",
+        "difficulty": "easy",
         "completed": {
           "team_1": false,
           "team_2": false,

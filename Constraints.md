@@ -37,6 +37,17 @@ Using constraints is **optional**.
 
 **References:** [Items](Items), [Materials](Materials)
 
+#### `difficulty_offset`:
+
+- **Description:**
+  Difficulty offset for the center item on the bingo board.
+  Must be in the range of available difficulties (-6 to 6).
+  Applicable for placement modes: `circular`, `flipped`, `lines`.
+- **Type:** Integer
+- **Default:** 0
+
+**References:** [Items](Items), [Difficulties](Difficulties)
+
 ##### `whitelisted_items`:
 
 - **Description:**
