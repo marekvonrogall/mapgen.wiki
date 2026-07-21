@@ -119,7 +119,7 @@ Content-Type: application/json
 ### 4.5 Example Request
 
 - HTTP Method: `POST`
-- URL: http://api.vrmarek.me/create
+- URL: http://api.vrmarek.me/mapgen/create
 - Headers:
 
 ```http request
