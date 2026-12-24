@@ -42,4 +42,4 @@
 
 ## Examples & Demonstration
 
-* **[Live Demonstration](https://vrmarek.me/#mapgen-demo)**
+* **[Live Demonstration](https://vrmarek.me/mapgen/)**
